@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Developer Portal</title>
+    <script>
+      // Sets the theme before the bundle loads, so the first paint never flashes the wrong one.
+      // Keep the storage key and fallback in sync with src/Context/ColorSchemeContext.tsx.
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem("skygate-portal-color-scheme");
+        } catch (e) {}
+        if (theme !== "dark" && theme !== "light") {
+          theme = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <style>
+      /* The page background until the bundle's styles load. Mirrors the ocean token in src/Styles/colors.ts. */
+      html:root {
+        background: #0e1a24;
+        color-scheme: dark;
+      }
+      html:root[data-theme="light"] {
+        background: #dfe8ee;
+        color-scheme: light;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      const insertedEnvironmentVariables = {};
+      if (global === undefined) {
+        var global = window;
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
